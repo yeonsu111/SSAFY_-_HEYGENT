@@ -43,6 +43,8 @@ public class ProductSession {
     @Column(length = 100)
     private String workspaceKey;
 
+    private Long mainAgentProfileId;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private ProductSessionStatus status;
@@ -53,4 +55,8 @@ public class ProductSession {
 
     @LastModifiedDate
     private LocalDateTime updatedAt;
+
+    public void connectMainAgent(Long agentProfileId) {
+        this.mainAgentProfileId = agentProfileId;
+    }
 }
